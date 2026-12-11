@@ -51,11 +51,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
     }));
 
-  const propertyPages: MetadataRoute.Sitemap = properties.map((property) => ({
-    url: `${SITE.url}/propiedades/${property.slug}`,
-    lastModified: property.updatedAt,
-    images: property.images.map((image) => image.url),
-  }));
+  const propertyPages: MetadataRoute.Sitemap = properties
+    .filter((property) => property.status !== "cerrada")
+    .map((property) => ({
+      url: `${SITE.url}/propiedades/${property.slug}`,
+      lastModified: property.updatedAt,
+      images: property.images.map((image) => image.url),
+    }));
 
   const newsPages: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${SITE.url}/noticias/${article.slug}`,

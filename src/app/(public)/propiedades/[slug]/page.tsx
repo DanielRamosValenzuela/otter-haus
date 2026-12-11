@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     : `${property.title} en ${commune}`;
   const image = property.images[0];
 
-  return pageMeta({
+  const meta = pageMeta({
     title,
     description: clamp(
       `${TYPE_LABEL[property.type]} en ${property.operation} en ${commune}, ${zone}: ${bedrooms} dorm., ${bathrooms} baños, ${builtAreaM2} m². ${property.description}`,
@@ -47,6 +47,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     path: `/propiedades/${property.slug}`,
     image: image && { url: image.url, alt: image.alt || title },
   });
+  // Sold/rented ("cerrada") listings stay visible to visitors but leave the index; "reservada" stays indexed.
+  return property.status === "cerrada" ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 export default function PropertyPage({ params }: { params: Params }) {

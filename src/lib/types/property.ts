@@ -58,6 +58,8 @@ export interface Property {
   features: PropertyFeatures;
   description: string;
   images: PropertyImage[];
+  /** Normalized YouTube watch URL. */
+  videoUrl?: string;
   featured: boolean;
   published: boolean;
   createdBy?: string;

@@ -37,6 +37,7 @@ interface PropertyRow {
   amenities: string[];
   description: string;
   images: Property["images"];
+  video_url: string | null;
   featured: boolean;
   published: boolean;
   created_by: string | null;
@@ -79,6 +80,7 @@ function rowToProperty(row: PropertyRow): Property {
     },
     description: row.description,
     images: row.images,
+    videoUrl: row.video_url ?? undefined,
     featured: row.featured,
     published: row.published,
     createdBy: row.created_by ?? undefined,
@@ -233,7 +235,7 @@ export async function createProperty(input: PropertyInput): Promise<Property> {
     INSERT INTO properties (
       id, slug, title, operation, type, status, zone_slug, commune, city, address_hint,
       maps_url, maps_lat, maps_lng, price_amount, currency, bedrooms, bathrooms, parking_spaces,
-      built_area_m2, land_area_m2, amenities, description, images, featured, published, created_by
+      built_area_m2, land_area_m2, amenities, description, images, video_url, featured, published, created_by
     ) VALUES (
       ${id}, ${slug}, ${input.title}, ${input.operation}, ${input.type}, ${input.status},
       ${input.location.zoneSlug}, ${input.location.commune}, ${input.location.city ?? null},
@@ -242,8 +244,8 @@ export async function createProperty(input: PropertyInput): Promise<Property> {
       ${input.price.amount}, ${input.price.currency}, ${input.features.bedrooms},
       ${input.features.bathrooms}, ${input.features.parkingSpaces}, ${input.features.builtAreaM2},
       ${input.features.landAreaM2 ?? null}, ${JSON.stringify(input.features.amenities)}::jsonb,
-      ${input.description}, ${JSON.stringify(input.images)}::jsonb, ${input.featured}, ${input.published},
-      ${input.createdBy ?? null}
+      ${input.description}, ${JSON.stringify(input.images)}::jsonb, ${input.videoUrl ?? null},
+      ${input.featured}, ${input.published}, ${input.createdBy ?? null}
     )
     RETURNING *, (SELECT name FROM zones WHERE slug = ${input.location.zoneSlug}) AS zone_name
   `;
@@ -277,6 +279,7 @@ export async function updateProperty(id: string, input: PropertyInput): Promise<
       amenities = ${JSON.stringify(input.features.amenities)}::jsonb,
       description = ${input.description},
       images = ${JSON.stringify(input.images)}::jsonb,
+      video_url = ${input.videoUrl ?? null},
       featured = ${input.featured},
       published = ${input.published},
       updated_at = now()

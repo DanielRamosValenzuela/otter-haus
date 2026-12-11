@@ -46,6 +46,7 @@ interface TextValues {
   city: string;
   addressHint: string;
   mapsUrl: string;
+  videoUrl: string;
   bedrooms: string;
   bathrooms: string;
   parkingSpaces: string;
@@ -91,6 +92,7 @@ export function PropertyForm({
     city: property?.location.city ?? "",
     addressHint: property?.location.addressHint ?? "",
     mapsUrl: property?.location.mapsUrl ?? "",
+    videoUrl: property?.videoUrl ?? "",
     bedrooms: String(property?.features.bedrooms ?? 0),
     bathrooms: String(property?.features.bathrooms ?? 0),
     parkingSpaces: String(property?.features.parkingSpaces ?? 0),
@@ -323,6 +325,28 @@ export function PropertyForm({
             {errors.images.join(" ")}
           </p>
         )}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-display text-lg font-semibold text-gold-400">Video</h2>
+        <Field
+          name="videoUrl"
+          label="Link de YouTube"
+          error={errors?.videoUrl}
+          hint="Opcional — pega el link del video (youtube.com o youtu.be). Déjalo vacío para quitarlo."
+        >
+          <Input
+            id="videoUrl"
+            name="videoUrl"
+            type="url"
+            inputMode="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            value={text.videoUrl}
+            onChange={(e) => setField("videoUrl", e.target.value)}
+            aria-invalid={!!errors?.videoUrl}
+            aria-describedby={errors?.videoUrl ? fieldErrorId("videoUrl") : undefined}
+          />
+        </Field>
       </section>
 
       <section className="space-y-4">

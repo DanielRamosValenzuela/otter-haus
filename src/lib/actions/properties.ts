@@ -65,6 +65,7 @@ async function toPropertyInput(values: PropertyFormValues): Promise<Omit<Propert
     },
     description: values.description,
     images: values.images,
+    videoUrl: values.videoUrl,
     featured: values.featured,
     published: values.published,
   };

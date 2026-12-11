@@ -6,6 +6,7 @@ import { getPropertyBySlug } from "@/lib/data/properties";
 import { Badge } from "@/components/ui/badge";
 import { Price } from "@/components/ui/price";
 import { PropertyGallery } from "@/components/property/property-gallery";
+import { PropertyVideo } from "@/components/property/property-video";
 import { PropertySpecs } from "@/components/property/property-specs";
 import { PropertyContactCard } from "@/components/property/property-contact-card";
 import { PropertyMap } from "@/components/property/property-map";
@@ -49,6 +50,8 @@ export async function PropertyDetail({ params }: { params: Promise<{ slug: strin
           </div>
 
           <PropertyGallery images={property.images} transitionName={`property-${property.id}`} />
+
+          <PropertyVideo url={property.videoUrl} title={property.title} />
 
           <PropertySpecs property={property} />
 

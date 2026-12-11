@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { isAllowedImageUrl, ALLOWED_IMAGE_HOSTS } from "@/lib/images/allowed-hosts";
+import { getYouTubeId } from "@/lib/utils/youtube";
 import {
   OPERATIONS,
   PROPERTY_STATUSES,
@@ -62,6 +63,19 @@ export const propertyFormSchema = z
       ),
     description: z.string().trim().min(20, "Agrega una descripción más completa"),
     images: imagesFieldSchema,
+    videoUrl: z
+      .string()
+      .trim()
+      .optional()
+      .transform((raw, ctx) => {
+        if (!raw) return undefined;
+        const id = getYouTubeId(raw);
+        if (!id) {
+          ctx.addIssue({ code: "custom", message: "Debe ser un link válido de YouTube" });
+          return z.NEVER;
+        }
+        return `https://www.youtube.com/watch?v=${id}`;
+      }),
     featured: z.coerce.boolean().optional().default(false),
     published: z.coerce.boolean().optional().default(false),
   })
@@ -109,6 +123,7 @@ export function parsePropertyFormData(formData: FormData) {
     amenities: formData.get("amenities") || "",
     description: formData.get("description"),
     images: formData.get("images") || "[]",
+    videoUrl: formData.get("videoUrl") || undefined,
     featured: formData.get("featured") === "on",
     published: formData.get("published") === "on",
   };

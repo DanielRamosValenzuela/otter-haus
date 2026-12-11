@@ -24,6 +24,8 @@ export const SITE = {
   locale: "es-CL",
   /** Open Graph uses an underscore (es_CL); the html lang attribute uses a hyphen. */
   ogLocale: "es_CL",
+  // Public share link of the verified Google Business Profile (cuenta otterhaus.cl).
+  googleBusinessUrl: "https://share.google/dJRebi54mYQoxsxvU",
 } as const;
 
 export const NAV_LINKS = [

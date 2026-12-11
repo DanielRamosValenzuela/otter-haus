@@ -25,9 +25,9 @@ export const metadata: Metadata = {
 
 const SCENE_CLIPS = [
   { src: "/videos/home-scene/01-exterior.mp4", duration: 20.07 },
-  { src: "/videos/home-scene/02-hallway.mp4", duration: 7.615 },
-  { src: "/videos/home-scene/03-living.mp4", duration: 20.95 },
-  { src: "/videos/home-scene/04-bar.mp4", duration: 23.85 },
+  { src: "/videos/home-scene/02-hallway.mp4", duration: 7.6 },
+  { src: "/videos/home-scene/03-living.mp4", duration: 20.93 },
+  { src: "/videos/home-scene/04-bar.mp4", duration: 23.83 },
 ];
 
 export default async function HomePage() {

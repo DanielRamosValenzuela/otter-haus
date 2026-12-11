@@ -88,7 +88,7 @@ export function NewsForm({
           name="content"
           label="Contenido"
           error={errors?.content}
-          hint="Selecciona texto y usa los botones Negrita, Cursiva o Subrayado. Deja una línea en blanco para empezar un párrafo nuevo."
+          hint="Selecciona texto y usa los botones Negrita, Cursiva, Subrayado o Enlace (útil para enlazar a /propiedades o /contacto). Deja una línea en blanco para empezar un párrafo nuevo."
           required
         >
           <RichTextField

@@ -62,12 +62,17 @@ export function ZoneForm({
           name="slug"
           label="Slug"
           error={errors?.slug}
-          hint="Se genera automáticamente si lo dejas vacío"
+          hint={
+            zone
+              ? "No se puede cambiar: es la dirección pública de la zona en Google"
+              : "Se genera automáticamente si lo dejas vacío"
+          }
         >
           <Input
             id="slug"
             name="slug"
             value={slug}
+            readOnly={!!zone}
             onChange={(e) => setSlug(e.target.value)}
             aria-invalid={!!errors?.slug}
             aria-describedby={errors?.slug ? fieldErrorId("slug") : undefined}

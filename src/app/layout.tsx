@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
+  // Search Console HTML-tag verification token (optional).
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   formatDetection: { telephone: false },
   openGraph: {
     title: SITE.name,

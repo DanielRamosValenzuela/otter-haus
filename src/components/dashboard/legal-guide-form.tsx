@@ -154,7 +154,7 @@ export function LegalGuideForm({
                 name={bodyKey}
                 label="Puntos"
                 error={errors?.[bodyKey]}
-                hint="Un punto por línea; usa los botones para negrita, cursiva o subrayado"
+                hint="Un punto por línea; usa los botones para negrita, cursiva, subrayado o enlace"
                 required
               >
                 <RichTextField

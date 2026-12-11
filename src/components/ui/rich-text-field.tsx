@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Bold, Italic, Underline } from "lucide-react";
+import { Bold, Italic, Link2, Underline } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { RichText } from "@/components/ui/rich-text";
 
@@ -43,6 +43,21 @@ export function RichTextField({
     });
   }
 
+  // Wraps the selection as [texto](/ruta) and selects the placeholder URL so it can be typed over.
+  function insertLink() {
+    const el = ref.current;
+    if (!el) return;
+    const { selectionStart: start, selectionEnd: end } = el;
+    const label = value.slice(start, end) || "texto del enlace";
+    const url = "/propiedades";
+    onChange(`${value.slice(0, start)}[${label}](${url})${value.slice(end)}`);
+    const urlStart = start + label.length + 3;
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(urlStart, urlStart + url.length);
+    });
+  }
+
   return (
     <div className="space-y-2">
       <div className="flex gap-1" role="toolbar" aria-label="Formato del texto">
@@ -59,6 +74,16 @@ export function RichTextField({
             <Icon className="size-4" aria-hidden />
           </button>
         ))}
+        <button
+          type="button"
+          title="Enlace: escribe la ruta (/propiedades) o un https://"
+          aria-label="Enlace"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={insertLink}
+          className="flex size-8 items-center justify-center rounded-lg border border-cream-50/10 text-muted-400 transition-colors hover:bg-cream-50/10 hover:text-cream-50"
+        >
+          <Link2 className="size-4" aria-hidden />
+        </button>
       </div>
 
       <Textarea

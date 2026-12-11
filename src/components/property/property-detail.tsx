@@ -51,14 +51,14 @@ export async function PropertyDetail({ params }: { params: Promise<{ slug: strin
 
           <PropertyGallery images={property.images} transitionName={`property-${property.id}`} />
 
-          <PropertyVideo url={property.videoUrl} title={property.title} />
-
           <PropertySpecs property={property} />
 
           <div>
             <h2 className="font-display text-lg font-semibold">Descripción</h2>
             <p className="mt-3 whitespace-pre-line text-cream-50/90">{property.description}</p>
           </div>
+
+          <PropertyVideo url={property.videoUrl} title={property.title} />
 
           <PropertyMap location={property.location} />
         </div>

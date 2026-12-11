@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { Hero } from "@/components/marketing/hero";
 import { ValueProps } from "@/components/marketing/value-props";
 import { ZoneGrid } from "@/components/marketing/zone-grid";
@@ -10,6 +11,17 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { HomeCinematicScene } from "@/components/marketing/home-cinematic-scene";
 import { getHomeContent } from "@/lib/data/home-content";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: "Corredora de propiedades en Santiago, Chile | Venta y arriendo",
+    description:
+      "Compra, vende o arrienda tu propiedad en Santiago y todo Chile con OtterHaus. Asesoría personalizada, propiedades verificadas y guía legal.",
+    path: "/",
+  }),
+  title: { absolute: "Corredora de propiedades en Santiago, Chile | Venta y arriendo · OtterHaus" },
+};
 
 const SCENE_CLIPS = [
   { src: "/videos/home-scene/01-exterior.mp4", duration: 20.07 },

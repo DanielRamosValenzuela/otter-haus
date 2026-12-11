@@ -7,12 +7,15 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { Reveal } from "@/components/motion/reveal";
 import { Card } from "@/components/ui/card";
 import { WhatsAppIcon } from "@/components/icons/social-icons";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description: "Contáctanos para agendar una visita o resolver tus dudas.",
-  alternates: { canonical: "/contacto" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contacto — agenda una visita o tasación en Santiago",
+  description:
+    "Agenda una visita o solicita una tasación con OtterHaus, corredora de propiedades en Santiago. Escríbenos por formulario, WhatsApp o teléfono.",
+  path: "/contacto",
+});
 
 export default async function ContactoPage() {
   const agent = await getAgent();
@@ -20,8 +23,14 @@ export default async function ContactoPage() {
 
   return (
     <PageTransition>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Inicio", path: "/" },
+          { name: "Contacto", path: "/contacto" },
+        ]}
+      />
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal eager>
           <h1 className="font-display text-4xl font-semibold">Contacto</h1>
           <p className="mt-4 max-w-xl text-muted-400">
             Cuéntanos qué buscas y te contactaremos a la brevedad. También puedes escribirnos

@@ -7,9 +7,20 @@ import { PropertyDetailSkeleton } from "@/components/property/property-detail-sk
 import { PageTransition } from "@/components/motion/page-transition";
 import { PropertyJsonLd } from "@/components/seo/property-jsonld";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
-import { formatPrice } from "@/lib/utils/format";
+import { clamp, pageMeta } from "@/lib/seo";
+import type { PropertyType } from "@/lib/types/property";
 
 type Params = Promise<{ slug: string }>;
+
+// ponytail: third copy of this map (filter-fields, property-form); extract to lib/types/property when one of them is next edited.
+const TYPE_LABEL: Record<PropertyType, string> = {
+  casa: "Casa",
+  departamento: "Departamento",
+  terreno: "Terreno",
+  oficina: "Oficina",
+  parcela: "Parcela",
+  local: "Local comercial",
+};
 
 export async function generateStaticParams() {
   const { items } = await listProperties({ perPage: 1000 });
@@ -19,20 +30,23 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const property = await getPropertyBySlug(slug);
-  if (!property) return { title: "Propiedad no encontrada" };
+  if (!property) return { title: "Propiedad no encontrada", robots: { index: false } };
 
-  const description = `${property.operation === "venta" ? "En venta" : "En arriendo"} — ${formatPrice(property.price)} · ${property.location.commune}, ${property.location.zone}.`;
+  const { commune, zone } = property.location;
+  const { bedrooms, bathrooms, builtAreaM2 } = property.features;
+  const title = property.title.toLowerCase().includes(commune.toLowerCase())
+    ? property.title
+    : `${property.title} en ${commune}`;
+  const image = property.images[0];
 
-  return {
-    title: property.title,
-    description,
-    alternates: { canonical: `/propiedades/${property.slug}` },
-    openGraph: {
-      title: property.title,
-      description,
-      images: property.images[0] ? [{ url: property.images[0].url }] : undefined,
-    },
-  };
+  return pageMeta({
+    title,
+    description: clamp(
+      `${TYPE_LABEL[property.type]} en ${property.operation} en ${commune}, ${zone}: ${bedrooms} dorm., ${bathrooms} baños, ${builtAreaM2} m². ${property.description}`,
+    ),
+    path: `/propiedades/${property.slug}`,
+    image: image && { url: image.url, alt: image.alt || title },
+  });
 }
 
 export default function PropertyPage({ params }: { params: Params }) {

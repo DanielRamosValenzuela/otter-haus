@@ -8,7 +8,6 @@ import "./globals.css";
 const fontDisplay = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -25,15 +24,26 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
-  alternates: { canonical: "/" },
+  applicationName: SITE.name,
+  formatDetection: { telephone: false },
   openGraph: {
     title: SITE.name,
     description: SITE.description,
     siteName: SITE.name,
-    locale: SITE.locale,
+    locale: SITE.ogLocale,
     type: "website",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){}})();`;

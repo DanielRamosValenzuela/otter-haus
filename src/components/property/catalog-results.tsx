@@ -56,6 +56,7 @@ export async function CatalogResults({
         />
       ) : (
         <>
+          <h2 className="sr-only">Resultados</h2>
           <PropertyGrid properties={result.items} />
           <Pagination
             page={result.page}

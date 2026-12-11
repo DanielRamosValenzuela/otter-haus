@@ -1,7 +1,8 @@
 const DEFAULT_SITE_URL = "http://localhost:3000";
 
 function resolveSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL;
+  // Falls back to Vercel's production domain so canonicals/sitemap never point at localhost in prod.
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (!raw) return DEFAULT_SITE_URL;
   try {
     return new URL(raw).origin;
@@ -18,9 +19,11 @@ export const SITE = {
   name: "OtterHaus",
   tagline: "Tu próximo capítulo comienza aquí.",
   description:
-    "Corretaje de propiedades en Santiago y todo Chile — venta y arriendo con asesoría de alto nivel.",
+    "Corredora de propiedades en Santiago y todo Chile: venta y arriendo de casas y departamentos con asesoría personalizada y guía legal.",
   url: resolveSiteUrl(),
   locale: "es-CL",
+  /** Open Graph uses an underscore (es_CL); the html lang attribute uses a hyphen. */
+  ogLocale: "es_CL",
 } as const;
 
 export const NAV_LINKS = [

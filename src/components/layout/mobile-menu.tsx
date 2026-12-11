@@ -17,7 +17,7 @@ export function MobileMenu({ links }: { links: readonly { href: string; label: s
         <Menu className="size-5" aria-hidden />
       </DrawerTrigger>
       <DrawerContent title="Menú">
-        <nav className="flex flex-col gap-1">
+        <nav aria-label="Principal" className="flex flex-col gap-1">
           {links.map((link) => (
             <DrawerClose key={link.href} asChild>
               <Link

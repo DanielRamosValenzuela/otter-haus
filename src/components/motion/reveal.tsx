@@ -7,12 +7,17 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  eager,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  /** Above-the-fold content: render visible from SSR, no animation. */
+  eager?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
+
+  if (eager) return <div className={className}>{children}</div>;
 
   return (
     <motion.div

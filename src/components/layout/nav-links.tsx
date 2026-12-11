@@ -8,13 +8,14 @@ export function NavLinks({ links }: { links: readonly { href: string; label: str
   const pathname = usePathname();
 
   return (
-    <nav className="hidden md:flex items-center gap-8">
+    <nav aria-label="Principal" className="hidden md:flex items-center gap-8">
       {links.map((link) => {
         const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
         return (
           <Link
             key={link.href}
             href={link.href}
+            aria-current={active ? "page" : undefined}
             className={cn(
               "group relative py-2 text-sm font-medium text-cream-50/90 transition-colors hover:text-cream-50",
               active && "text-cream-50",

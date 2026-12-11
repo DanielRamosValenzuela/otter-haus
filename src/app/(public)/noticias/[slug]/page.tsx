@@ -12,6 +12,9 @@ import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
 import { RichText } from "@/components/ui/rich-text";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate } from "@/lib/utils/format";
+import { SITE } from "@/lib/content/site";
+import { clamp, pageMeta } from "@/lib/seo";
+import type { NewsArticle } from "@/lib/types/news";
 
 type Params = Promise<{ slug: string }>;
 
@@ -23,20 +26,36 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const article = await getNewsArticleBySlug(slug);
-  if (!article) return { title: "Noticia no encontrada" };
+  if (!article) return { title: "Noticia no encontrada", robots: { index: false } };
+
+  const byline = await getByline(article);
+  const meta = pageMeta({
+    title: article.title,
+    description: clamp(article.excerpt),
+    path: `/noticias/${article.slug}`,
+    type: "article",
+    image: article.coverImage && {
+      url: article.coverImage.url,
+      alt: article.coverImage.alt || article.title,
+    },
+  });
 
   return {
-    title: article.title,
-    description: article.excerpt,
-    alternates: { canonical: `/noticias/${article.slug}` },
+    ...meta,
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      ...meta.openGraph,
       type: "article",
       publishedTime: article.publishedAt,
-      images: article.coverImage ? [{ url: article.coverImage.url }] : undefined,
+      modifiedTime: article.updatedAt,
+      authors: [`${SITE.url}${byline.href}`],
     },
   };
+}
+
+async function getByline(article: NewsArticle) {
+  return article.author?.isSubAdmin && article.author.slug
+    ? { name: article.author.name, href: `/equipo/${article.author.slug}` }
+    : { name: (await getAgent()).name, href: "/nosotros" };
 }
 
 export default function NewsArticlePage({ params }: { params: Params }) {
@@ -54,14 +73,11 @@ async function NewsArticleContent({ params }: { params: Params }) {
   const article = await getNewsArticleBySlug(slug);
   if (!article) notFound();
 
-  const byline =
-    article.author?.isSubAdmin && article.author.slug
-      ? { name: article.author.name, href: `/equipo/${article.author.slug}` }
-      : { name: (await getAgent()).name, href: "/nosotros" };
+  const byline = await getByline(article);
 
   return (
     <article>
-      <NewsArticleJsonLd article={article} authorName={byline.name} />
+      <NewsArticleJsonLd article={article} authorName={byline.name} authorPath={byline.href} />
       <BreadcrumbJsonLd
         items={[
           { name: "Inicio", path: "/" },

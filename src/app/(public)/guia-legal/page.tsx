@@ -8,19 +8,22 @@ import { Button } from "@/components/ui/button";
 import { RichInline, RichText } from "@/components/ui/rich-text";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Guía Legal",
-  description: "Todo lo que necesitas saber para comprar o arrendar una propiedad en Chile.",
-  alternates: { canonical: "/guia-legal" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Guía legal para comprar o arrendar una propiedad en Chile",
+  description:
+    "Todo lo que necesitas saber para comprar, vender o arrendar una propiedad en Chile: documentos, promesa de compraventa, contrato de arriendo y más.",
+  path: "/guia-legal",
+});
 
 async function LegalGuideContent() {
   const guide = await getLegalGuide();
 
   return (
     <>
-      <Reveal>
+      <Reveal eager>
         <h1 className="font-display text-4xl font-semibold">Guía Legal</h1>
         <RichText text={guide.intro} className="mt-4 space-y-4 text-lg text-muted-400" />
       </Reveal>
@@ -50,6 +53,12 @@ async function LegalGuideContent() {
 export default function GuiaLegalPage() {
   return (
     <PageTransition>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Inicio", path: "/" },
+          { name: "Guía Legal", path: "/guia-legal" },
+        ]}
+      />
       <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <Suspense
           fallback={

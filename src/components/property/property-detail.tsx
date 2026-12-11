@@ -5,6 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { getPropertyBySlug } from "@/lib/data/properties";
 import { Badge } from "@/components/ui/badge";
 import { Price } from "@/components/ui/price";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { PropertyGallery } from "@/components/property/property-gallery";
 import { PropertyVideo } from "@/components/property/property-video";
 import { PropertySpecs } from "@/components/property/property-specs";
@@ -21,6 +22,15 @@ export async function PropertyDetail({ params }: { params: Promise<{ slug: strin
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { name: "Inicio", href: "/" },
+          { name: "Propiedades", href: "/propiedades" },
+          { name: property.location.zone, href: `/zonas/${property.location.zoneSlug}` },
+          { name: property.title },
+        ]}
+      />
+
       <Link
         href="/propiedades"
         transitionTypes={["nav-back"]}
@@ -44,7 +54,13 @@ export async function PropertyDetail({ params }: { params: Promise<{ slug: strin
             <h1 className="font-display text-3xl font-semibold sm:text-4xl">{property.title}</h1>
             <p className="text-muted-400">
               {property.location.addressHint ? `${property.location.addressHint} · ` : ""}
-              {property.location.commune}, {property.location.zone}
+              {property.location.commune},{" "}
+              <Link
+                href={`/zonas/${property.location.zoneSlug}`}
+                className="transition-colors hover:text-gold-400"
+              >
+                {property.location.zone}
+              </Link>
             </p>
             <Price price={property.price} className="text-3xl" />
           </div>

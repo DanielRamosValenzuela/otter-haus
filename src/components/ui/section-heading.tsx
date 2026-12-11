@@ -6,12 +6,14 @@ export function SectionHeading({
   title,
   description,
   align = "left",
+  as: Heading = "h2",
   className,
 }: {
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
+  as?: "h1" | "h2";
   className?: string;
 }) {
   return (
@@ -21,7 +23,7 @@ export function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="font-display text-3xl font-semibold sm:text-4xl">{title}</h2>
+      <Heading className="font-display text-3xl font-semibold sm:text-4xl">{title}</Heading>
       {description && <p className="max-w-2xl text-muted-400">{description}</p>}
     </div>
   );

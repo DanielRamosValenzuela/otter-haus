@@ -3,6 +3,7 @@ import { SITE } from "@/lib/content/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const alt = `${SITE.name} — Corretaje de propiedades en Santiago, Chile`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -33,6 +34,9 @@ export default function OpengraphImage() {
         </div>
         <div style={{ fontSize: 32, color: "#9CA3AF", marginTop: 16, display: "flex" }}>
           {SITE.tagline}
+        </div>
+        <div style={{ fontSize: 26, color: "#D4AF37", marginTop: 28, display: "flex" }}>
+          Corretaje de propiedades en Santiago, Chile
         </div>
       </div>
     ),

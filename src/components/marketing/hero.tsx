@@ -36,7 +36,7 @@ export async function Hero() {
           src={content.hero.mobileImageUrl}
           alt={content.hero.mobileImageAlt}
           fill
-          priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />

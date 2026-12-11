@@ -7,21 +7,31 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Noticias",
-  description: "Novedades del mercado inmobiliario y actualidad de OtterHaus.",
-  alternates: { canonical: "/noticias" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Noticias del mercado inmobiliario en Chile",
+  description:
+    "Tendencias, consejos y novedades del mercado inmobiliario en Chile para comprar, vender o arrendar tu propiedad, por la corredora OtterHaus en Santiago.",
+  path: "/noticias",
+});
 
 export default function NoticiasPage() {
   return (
     <PageTransition>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Inicio", path: "/" },
+          { name: "Noticias", path: "/noticias" },
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal eager>
           <SectionHeading
+            as="h1"
             eyebrow="OtterHaus"
-            title="Noticias"
+            title="Noticias del mercado inmobiliario en Chile"
             description="Tendencias del mercado inmobiliario, consejos y novedades de OtterHaus."
           />
         </Reveal>

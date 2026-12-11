@@ -29,6 +29,7 @@ export function Logo({
         alt=""
         width={1473}
         height={951}
+        sizes="80px"
         priority={priority}
         className={cn(ICON_SIZES[size], "w-auto shrink-0 object-contain")}
       />

@@ -11,6 +11,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
+import { PersonJsonLd } from "@/components/seo/person-jsonld";
+import { clamp, pageMeta } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
 
@@ -19,13 +22,17 @@ export const instant = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const account = await getSubAdminBySlug(slug);
-  if (!account) return { title: "Perfil no encontrado" };
+  if (!account) return { title: "Perfil no encontrado", robots: { index: false } };
 
-  return {
-    title: account.name,
-    description: account.bio ?? `Noticias publicadas por ${account.name} en OtterHaus.`,
-    alternates: { canonical: `/equipo/${account.slug}` },
-  };
+  return pageMeta({
+    title: account.roleTitle ? `${account.name} — ${account.roleTitle}` : account.name,
+    description: clamp(
+      account.bio ?? `Noticias del mercado inmobiliario publicadas por ${account.name} en OtterHaus, corredora de propiedades en Santiago, Chile.`,
+    ),
+    path: `/equipo/${account.slug}`,
+    type: "profile",
+    image: account.photoUrl ? { url: account.photoUrl, alt: account.name } : undefined,
+  });
 }
 
 export default function TeamProfilePage({ params }: { params: Params }) {
@@ -49,8 +56,22 @@ async function TeamProfileContent({ params }: { params: Params }) {
 
   return (
     <div className="space-y-16">
+      <PersonJsonLd
+        name={account.name}
+        jobTitle={account.roleTitle ?? undefined}
+        image={account.photoUrl ?? undefined}
+        description={account.bio ?? undefined}
+        path={`/equipo/${account.slug}`}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Inicio", path: "/" },
+          { name: "Nosotros", path: "/nosotros" },
+          { name: account.name, path: `/equipo/${account.slug}` },
+        ]}
+      />
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start">
-        <Reveal>
+        <Reveal eager>
           <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-card bg-ink-800">
             {account.photoUrl ? (
               <Image
@@ -67,7 +88,7 @@ async function TeamProfileContent({ params }: { params: Params }) {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="space-y-4">
+        <Reveal eager delay={0.1} className="space-y-4">
           <div>
             <h1 className="font-display text-4xl font-semibold">{account.name}</h1>
             {account.roleTitle && <p className="mt-1 text-gold-400">{account.roleTitle}</p>}

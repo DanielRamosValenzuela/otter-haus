@@ -15,13 +15,13 @@ export function ZoneCard({ zone }: { zone: Zone }) {
 
   return (
     <Link
-      href={`/propiedades?zona=${zone.slug}`}
+      href={`/zonas/${zone.slug}`}
       className="group relative block aspect-[4/5] overflow-hidden rounded-card sm:aspect-square"
     >
       {zone.imageUrl && (
         <ScrollZoomImage
           src={zone.imageUrl}
-          alt={zone.name}
+          alt=""
           sizes="(min-width: 1024px) 320px, 45vw"
           imageClassName="transition-transform duration-500 ease-lux group-hover:scale-110"
         />

@@ -7,12 +7,17 @@ export function Stagger({
   children,
   className,
   staggerDelay = 0.06,
+  eager,
 }: {
   children: ReactNode;
   className?: string;
   staggerDelay?: number;
+  /** Above-the-fold content: render visible from SSR, no animation. */
+  eager?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
+
+  if (eager) return <div className={className}>{children}</div>;
 
   return (
     <motion.div

@@ -18,12 +18,22 @@ import {
   TikTokIcon,
 } from "@/components/icons/social-icons";
 import type { SocialPlatform } from "@/lib/types/agent";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
+import { PersonJsonLd } from "@/components/seo/person-jsonld";
+import { clamp, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Nosotros",
-  description: "Conoce a la corredora detrás de OtterHaus.",
-  alternates: { canonical: "/nosotros" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const agent = await getAgent();
+  return pageMeta({
+    title: `Corredora de propiedades en Santiago — ${agent.name}`,
+    description: clamp(
+      `Conoce a ${agent.name}, ${agent.role}: asesoría personalizada para comprar, vender o arrendar tu propiedad en Santiago y todo Chile.`,
+    ),
+    path: "/nosotros",
+    type: "profile",
+    image: { url: agent.photoUrl, alt: agent.name },
+  });
+}
 
 const SOCIAL_ICON: Record<SocialPlatform, typeof InstagramIcon> = {
   instagram: InstagramIcon,
@@ -46,13 +56,21 @@ async function AgentProfile() {
 
   return (
     <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start">
-      <Reveal>
+      <PersonJsonLd
+        name={agent.name}
+        jobTitle={agent.role}
+        image={agent.photoUrl}
+        description={agent.bio}
+        path="/nosotros"
+        sameAs={agent.socials.map((social) => social.url)}
+      />
+      <Reveal eager>
         <div className="relative aspect-[4/5] overflow-hidden rounded-card">
           <Image src={agent.photoUrl} alt={agent.name} fill sizes="(min-width: 1024px) 480px, 90vw" className="object-cover object-top" priority />
         </div>
       </Reveal>
 
-      <Reveal delay={0.1} className="space-y-6">
+      <Reveal eager delay={0.1} className="space-y-6">
         <div>
           <h1 className="font-display text-4xl font-semibold">{agent.name}</h1>
           <p className="mt-1 text-gold-400">{agent.role}</p>
@@ -131,6 +149,12 @@ async function TeamSection() {
 export default function NosotrosPage() {
   return (
     <PageTransition>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Inicio", path: "/" },
+          { name: "Nosotros", path: "/nosotros" },
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <Suspense
           fallback={

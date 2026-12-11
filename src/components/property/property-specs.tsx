@@ -26,7 +26,7 @@ export function PropertySpecs({ property }: { property: Property }) {
 
       {features.amenities.length > 0 && (
         <div>
-          <h3 className="font-display text-lg font-semibold">Características</h3>
+          <h2 className="font-display text-lg font-semibold">Características</h2>
           <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
             {features.amenities.map((amenity) => (
               <li key={amenity} className="flex items-center gap-2 text-sm text-cream-50/90">

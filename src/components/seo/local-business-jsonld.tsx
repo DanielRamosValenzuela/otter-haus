@@ -23,7 +23,7 @@ export async function LocalBusinessJsonLd() {
             telephone: agent.phone.replace(/[\s\-().]/g, "") || undefined,
             email: agent.email,
             knowsLanguage: SITE.locale,
-            sameAs: [SITE.googleBusinessUrl, ...agent.socials.map((social) => social.url)],
+            sameAs: [...new Set([SITE.googleBusinessUrl, SITE.facebookUrl, ...agent.socials.map((social) => social.url)])],
             founder: {
               "@type": "Person",
               "@id": `${SITE.url}/nosotros#person`,

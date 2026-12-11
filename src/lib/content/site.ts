@@ -26,6 +26,8 @@ export const SITE = {
   ogLocale: "es_CL",
   // Public share link of the verified Google Business Profile (cuenta otterhaus.cl).
   googleBusinessUrl: "https://share.google/dJRebi54mYQoxsxvU",
+  // Only for JSON-LD sameAs; not rendered anywhere. The visible footer socials come from the dashboard.
+  facebookUrl: "https://www.facebook.com/profile.php?id=61590570365935",
 } as const;
 
 export const NAV_LINKS = [
